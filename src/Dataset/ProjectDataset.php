@@ -13,6 +13,13 @@ class ProjectDataset
     {
         return [
             Project::create(
+                'Business Card',
+                'Electronic business card powered by a CH32X035 microcontroller, featuring USB-C connectivity and an interactive serial terminal for sharing contact details.',
+                '/projects/business-card/',
+                ["business card", "ch32x035", "usb-c", "usb cdc", "microcontroller", "pcb"],
+                active: false
+            ),
+            Project::create(
                 'PHP Generics',
                 'PHP Generics implementation with RFC-style syntax and runtime type checking.',
                 '/projects/php-generics/',

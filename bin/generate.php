@@ -266,6 +266,10 @@ foreach ($projects as $project) {
             'path' => $project->url,
         ]
     );
+    
+    if(!$project->active) {
+        continue;
+    }
 
     $sitemap[] = SiteMap::create(
         'https://mrsuh.com' . $project->url,
@@ -304,7 +308,7 @@ $generator->generate(
         'title' => 'Projects',
         'keywords' => ['anton sukhachev', 'mrsuh', 'blog', 'articles', 'posts', 'projects'],
         'page_name' => 'project',
-        'list' => $projects,
+        'list' => array_filter($projects, function(\App\Dto\Project $project) {return $project->active;}),
         'path' => '/projects/',
     ]
 );

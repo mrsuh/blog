@@ -1,5 +1,10 @@
 {% extends 'layout/base.html.twig' %}
 
+{% block header %}
+    <link rel="stylesheet" type="text/css" href="/asciinema-player.css" />
+    <script src="/asciinema-player.min.js"></script>
+{% endblock %}
+
 {% block content -%}
     {{- content|raw -}}
 {%- endblock %}

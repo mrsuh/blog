@@ -11,13 +11,15 @@
         <link rel="manifest" href="/site.webmanifest">
         <link rel="canonical" href="https://mrsuh.com/projects/business-card/">
         <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-        <meta name="description" content="Business Card.">
-        <meta name="keywords" content="">
+        <meta name="description" content=
+        "Electronic business card powered by a CH32X035 microcontroller, featuring USB-C connectivity and an interactive serial terminal for sharing contact details.">
+        <meta name="keywords" content="business card, ch32x035, usb-c, usb cdc, microcontroller, pcb">
         <meta property="og:type" content="website">
         <meta property="og:site_name" content="mrsuh.com">
         <meta property="og:url" content="https://mrsuh.com/projects/business-card/">
         <meta property="og:title" content="Business Card">
-        <meta property="og:description" content="Business Card.">
+        <meta property="og:description" content=
+        "Electronic business card powered by a CH32X035 microcontroller, featuring USB-C connectivity and an interactive serial terminal for sharing contact details.">
         <meta property="og:image:type" content="image/png">
         <meta property="og:image:alt" content="Anton Sukhachev">
         <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +27,8 @@
         <meta name="twitter:url" content="https://mrsuh.com/projects/business-card/">
         <meta name="twitter:title" content="Business Card">
         <meta name="twitter:creator" content="@mrsuh6">
-        <meta name="twitter:description" content="Business Card.">
+        <meta name="twitter:description" content=
+        "Electronic business card powered by a CH32X035 microcontroller, featuring USB-C connectivity and an interactive serial terminal for sharing contact details.">
         <meta name="twitter:image:alt" content="Anton Sukhachev">
         <link href="/bootstrap.min.css" rel="stylesheet">
         <link href="/style.css?v=1773301083" rel="stylesheet">
@@ -35,6 +38,8 @@
               posthog.init('phc_D8fuOCgUvowJZQavoR29IHq7FQcZMWByA9mtvPq5PIg',{api_host:'https://eu.i.posthog.com', defaults:'2025-11-30', person_profiles: 'always'})
         }
         </script>
+        <link rel="stylesheet" type="text/css" href="/asciinema-player.css">
+        <script src="/asciinema-player.min.js"></script>
     </head>
     <body class="container fs-5" style="max-width: 1000px">
         <div class="header" style="padding-top: 20px; padding-bottom: 10px">
@@ -54,7 +59,133 @@
                 Business Card
             </h1>
             <p>
-                <a href="./images/poster.webp"><img src="./images/poster.webp" alt="" class="img-fluid mx-auto d-block rounded img-size"></a>
+                Electronic business card built around a small microcontroller and a USB-C connector. It has name, role, and a QR code printed on the board, but it also has an interactive side: users
+                can connect it to a computer, open a serial terminal, and type commands.
+            </p>
+            <p>
+                <a href="./images/IMG_8632.webp"><img src="./images/IMG_8632.webp" alt="" class="img-fluid mx-auto d-block rounded img-size"></a>
+            </p><a href="#h2-how-it-works" id="h2-how-it-works" class="text-decoration-none text-reset">
+            <h2>
+                How it works
+            </h2></a>
+            <p>
+                The card presents itself to the computer as a USB CDC serial device. Once a terminal session is open, it displays a welcome message and a command prompt. Users can read a short
+                introduction, get contact details, or explore the available commands.
+            </p>
+            <pre><code class="language-bash rounded">Welcome to Anton Sukhachev's Digital Business Card
+
+Software Engineer
+
+Use command 'help' to see available commands.
+anton@host:~$</code></pre>
+            <p>
+                The interface looks like a small shell, but the commands are handled directly by the microcontroller. The text is stored on the card, so reading it does not require an internet
+                connection.
+            </p><iframe class="rounded" src="https://www.youtube.com/embed/6Vg-TSrJiLk" title="YouTube video player" frameborder="0" allow=
+            "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <p>
+                <br>
+            </p><a href="#h2-first-prototypes" id="h2-first-prototypes" class="text-decoration-none text-reset">
+            <h2>
+                First prototypes
+            </h2></a>
+            <p>
+                The first two prototypes were made to check that the circuit worked. The third prototype used the completed board design to check the details and make small refinements before
+                producing the finished card.
+            </p>
+            <p>
+                <a href="./images/IMG_8625.webp"><img src="./images/IMG_8625.webp" alt="" class="img-fluid mx-auto d-block rounded img-size"></a>
+            </p>
+            <p>
+                Assembly also proved challenging: soldering the USB-C connector with a regular soldering iron was quite difficult.
+            </p><a href="#h2-schematic-and-board-design" id="h2-schematic-and-board-design" class="text-decoration-none text-reset">
+            <h2>
+                Schematic and board design
+            </h2></a>
+            <p>
+                The card uses a <code>CH32X035F7P6</code> microcontroller to handle USB communication and the command interface. Its built-in USB interface connects directly to the USB data lines, so
+                the circuit does not need a separate USB-to-serial bridge.
+            </p>
+            <p>
+                The card is powered by the USB port's 5V supply. Two 5.1k resistors connect the USB-C CC pins to ground, identifying the card as a device that receives power. The
+                <code>USBLC6-2SC6</code> protects the USB data lines against electrostatic discharge, while the capacitors help stabilize the supply voltage.
+            </p>
+            <p>
+                The <code>PWR LED</code> indicates that power is present, and the <code>I/O LED</code> flashes during USB activity. Firmware is loaded over USB using <code>wchisp</code>.
+            </p>
+            <p>
+                <a href="./images/scheme.webp"><img src="./images/scheme.webp" alt="" class="img-fluid mx-auto d-block rounded img-size"></a>
+            </p>
+            <p>
+                The board combines the electronics with the visual layout of a business card. The components occupy the upper part, while the lower part contains Anton's name, role, and QR code. The
+                printed <code>whoami</code> command connects the board's design with its terminal interface.
+            </p>
+            <p>
+                <a href="./images/pcb.webp"><img src="./images/pcb.webp" alt="" class="img-fluid mx-auto d-block rounded img-size"></a><br>
+                <a href="./images/pcb-render.webp"><img src="./images/pcb-render.webp" alt="" class="img-fluid mx-auto d-block rounded img-size"></a>
+            </p><a href="#h2-connecting-to-the-card" id="h2-connecting-to-the-card" class="text-decoration-none text-reset">
+            <h2>
+                Connecting to the card
+            </h2></a>
+            <p>
+                The following example shows a connection from macOS. First, the card is connected to the computer with a USB data cable, and its serial port is located with:
+            </p>
+            <pre><code class="language-bash rounded">ls /dev/cu.usbmodem*</code></pre>
+            <p>
+                The port is opened with <code>screen</code>, using the device name returned on the computer:
+            </p>
+            <pre><code class="language-bash rounded">screen /dev/cu.usbmodem1101 115200</code></pre>
+            <p>
+                The <code>screen</code> session is closed by pressing <code>Ctrl+A</code>, then <code>K</code>, and confirming with <code>y</code>.
+            </p>
+            <div id="demo"></div>
+            <script>
+            AsciinemaPlayer.create('./images/demo.cast', document.getElementById('demo'));
+            </script>
+            <p>
+                <br>
+            </p><a href="#h3-available-commands" id="h3-available-commands" class="text-decoration-none text-reset">
+            <h3>
+                Available commands
+            </h3></a>
+            <pre><code class="language-bash rounded">anton@host:~$ help
+help       Show available commands
+info       Show chip, firmware version and documentation
+whoami     Show current user
+motd       Show welcome message
+about      About current user
+contact    User contacts
+uptime     Time since device boot
+clear      Clear the screen
+echo       Print text
+config     set FIELD TEXT | save</code></pre><a href="#h3-updating-the-text" id="h3-updating-the-text" class="text-decoration-none text-reset">
+            <h3>
+                Updating the text
+            </h3></a>
+            <pre><code class="language-bash rounded">anton@host:~$ config set whoami anton
+Updated in RAM; run 'config save' to persist.
+
+anton@host:~$ config set motd "Welcome to Anton Sukhachev's Digital Business Card\n\r\n\rSoftware Engineer\n\r\n\rUse command 'help' to see available commands.\n\r"
+Updated in RAM; run 'config save' to persist.
+
+anton@host:~$ config set about "I'm a Software Engineer with extensive experience in web development, primarily using PHP.\n\rProven expertise in developing and maintaining scalable systems, including CDN services and streaming platforms.\n\rPassionate about sharing knowledge through blog posts and technical talks.\n\rExperienced in leading backend development projects, with a focus on optimizing processes and tools.\n\r"
+Updated in RAM; run 'config save' to persist.
+
+anton@host:~$ config set contact "Anton Sukhachev\n\rmrsuh.com\n\rmrsuh6@gmail.com\n\r"
+Updated in RAM; run 'config save' to persist.
+
+anton@host:~$ config save
+Saved to flash.</code></pre>
+            <p>
+                The <code>\n</code> and <code>\r</code> sequences insert line breaks and carriage returns. Changes take effect in memory first; <code>config save</code> stores them in flash so they
+                remain after the card is unplugged. This allows the text to be updated without rebuilding the firmware.
+            </p><a href="#h2-result" id="h2-result" class="text-decoration-none text-reset">
+            <h2>
+                Result
+            </h2></a>
+            <p>
+                The finished card combines printed contact information with a small interactive introduction. Someone can scan the QR code or plug it into a computer and explore it through a
+                terminal.
             </p>
         </div>
         <div class="footer">
