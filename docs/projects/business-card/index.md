@@ -1,6 +1,6 @@
 # Business Card
 
-Electronic business card built around a small microcontroller and a USB-C connector. It has name, role, and a QR code printed on the board, but it also has an interactive side: users can connect it to a computer, open a serial terminal, and type commands.
+This electronic business card is built around a small microcontroller and a USB-C connector. The board displays a name, role, and QR code, but it also has an interactive side: users can connect it to a computer, open a serial terminal, and type commands.
 
 ![](./images/IMG_8632.webp)
 
@@ -47,13 +47,13 @@ The board combines the electronics with the visual layout of a business card. Th
 
 ## Connecting to the card
 
-The following example shows a connection from macOS. First, the card is connected to the computer with a USB data cable, and its serial port is located with:
+The following example shows how to connect to the card from macOS. First, the card is connected to the computer with a USB data cable, and its serial port is located with:
 
 ```bash
 ls /dev/cu.usbmodem*
 ```
 
-The port is opened with `screen`, using the device name returned on the computer:
+The port is opened with `screen`, using the device name returned by the previous command:
 
 ```bash
 screen /dev/cu.usbmodem1101 115200
