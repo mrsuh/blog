@@ -16,6 +16,18 @@ class ArticleDataset
         return [
             2026 => [
                 Article::create(
+                    'SST39SF020A Programmer',
+                    'Building an Arduino Uno programmer for SST39SF020A Flash memory, with shift registers, LED diagnostics, and a Python serial interface',
+                    '/articles/2026/sst39sf020a-programmer/',
+                    '2026-12-28',
+                    ["SST39SF020A", "Flash memory", "ROM programmer", "Arduino Uno", "74HC595", "shift registers", "Python", "serial communication", "LED diagnostics", "Z80 computer"],
+                    active: true,
+                    reposts: [],
+                    views: 0,
+                    pdfVersion: false,
+                    abstract: '',
+                ), 
+                Article::create(
                     'Building a Crystal Oscillator for a Z80 Computer',
                     'Building and testing a 3.6864 MHz crystal oscillator for a Z80 computer, from breadboard to PCB',
                     '/articles/2026/building-crystal-oscillator-for-z80-computer/',

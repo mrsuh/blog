@@ -23,6 +23,9 @@
     <script type="application/ld+json">
         {{- ld_header|json_encode( constant('JSON_PRETTY_PRINT') b-or constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_UNESCAPED_SLASHES') )|raw -}}
     </script>
+    
+    <link rel="stylesheet" type="text/css" href="/asciinema-player.css" />
+    <script src="/asciinema-player.min.js"></script>
 {% endblock %}
 
 {% block content -%}
