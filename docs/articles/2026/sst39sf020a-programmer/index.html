@@ -47,7 +47,7 @@
         "headline": "SST39SF020A Programmer",
         "description": "Building an Arduino Uno programmer for SST39SF020A Flash memory, with shift registers, LED diagnostics, and a Python serial interface",
         "inLanguage": "en",
-        "datePublished": "2026-10-28",
+        "datePublished": "2026-12-28",
         "isAccessibleForFree": true,
         "keywords": [
         "SST39SF020A",
@@ -87,7 +87,7 @@
             </h1>
             <div class="header-info-block">
                 <blockquote class="text-muted quote">
-                    Published: 28 October 2026
+                    Published: 28 December 2026
                 </blockquote>
             </div>
             <p>
@@ -95,12 +95,8 @@
                 "img-fluid mx-auto d-block rounded img-size"></a>
             </p>
             <p>
-                While building my Z80 computer, I needed a way to put a program into its ROM. I chose an <code>SST39SF020A</code> flash memory chip and built a programmer around an Arduino Uno. A
-                Python script on the computer sends commands over a serial connection, and the Arduino handles the memory's address, data, and control signals.
-            </p>
-            <p>
-                The hardware consists of an Arduino and two perforated boards: one with three shift registers and another with a ZIF socket for the memory chip. Getting all those connections right
-                also led to a separate project: a PCB with LEDs for debugging the signals.
+                To build a Z80 computer, I needed a way to program its ROM. I chose an <code>SST39SF020A</code> flash memory chip and built a programmer around an Arduino Uno. A Python script on the
+                computer sends commands over a serial connection, and the Arduino handles the memory's address, data, and control signals.
             </p><a href="#h2-memory-chip" id="h2-memory-chip" class="text-decoration-none text-reset">
             <h2>
                 Memory chip
@@ -137,7 +133,7 @@
                             <code>CE#</code>
                         </td>
                         <td>
-                            Chip enable: selects the memory chip.
+                            Chip enable
                         </td>
                     </tr>
                     <tr>
@@ -145,7 +141,7 @@
                             <code>OE#</code>
                         </td>
                         <td>
-                            Output enable: allows the chip to drive the data bus during a read.
+                            Output enable
                         </td>
                     </tr>
                     <tr>
@@ -153,15 +149,11 @@
                             <code>WE#</code>
                         </td>
                         <td>
-                            Write enable: controls write cycles.
+                            Write enable
                         </td>
                     </tr>
                 </tbody>
             </table>
-            <p>
-                The <code>#</code> suffix means that the signal is active low. For a read, <code>CE#</code> and <code>OE#</code> are low while <code>WE#</code> stays high. The programmer sets an
-                address, waits for the data to become valid, and samples the eight data lines.
-            </p>
             <p>
                 <a href="./images/opertaion-modes.webp"><img src="./images/opertaion-modes.webp" alt="Operation modes and control-signal levels from the datasheet" class=
                 "img-fluid mx-auto d-block rounded img-size"></a>
@@ -172,8 +164,7 @@
             </p>
             <p>
                 Writing requires more than placing a byte on the bus and pulsing <code>WE#</code>. The chip expects a sequence of writes to specific addresses. For example, programming one byte
-                starts with <code>0xAA</code> at <code>0x5555</code>, then <code>0x55</code> at <code>0x2AAA</code>, and <code>0xA0</code> at <code>0x5555</code>. The next write supplies the actual
-                byte at its destination address.
+                starts with <code>0xAA</code> at <code>0x5555</code>, then <code>0x55</code> at <code>0x2AAA</code>, and <code>0xA0</code> at <code>0x5555</code>.
             </p>
             <p>
                 <a href="./images/software-command-sequence.webp"><img src="./images/software-command-sequence.webp" alt=
@@ -183,16 +174,8 @@
                 Connecting the chip to an Arduino Uno
             </h2></a>
             <p>
-                The address bus alone needs 18 outputs. Adding eight data lines and three control signals makes a direct connection impractical on an Uno, so I used three cascaded
-                <code>74HC595</code> shift registers.
-            </p>
-            <p>
-                Together, they provide 24 outputs controlled through three Arduino pins: serial data, clock, and latch. Eighteen outputs carry the address, three carry <code>CE#</code>,
-                <code>OE#</code>, and <code>WE#</code>, and two are assigned to the green and red LEDs. One output remains unused.
-            </p>
-            <p>
-                The eight data lines connect directly to Arduino pins because they need to work in both directions. During a write, the Arduino drives them. During a read, it switches them to inputs
-                so the memory chip can drive the bus.
+                The chip requires 18 address lines, eight data lines, and three control lines. To connect it to an Arduino Uno, I used three <code>74HC595</code> shift registers.<br>
+                Together, they provide 24 outputs controlled through three Arduino pins: serial data, clock, and latch.
             </p>
             <p>
                 <a href="./images/IMG_6583.webp"><img src="./images/IMG_6583.webp" alt="The Arduino, shift-register board, and socket board separated" class=
@@ -242,7 +225,7 @@
                 Debugging the signals with an LED board
             </h2></a>
             <p>
-                Debugging the I/O connections was one of the difficult parts of this build. To make debugging easier, I made a dedicated PCB with LEDs so I could see the signal states.
+                Debugging the I/O connections was one of the difficult parts of this build. To make this easier, I made a dedicated PCB with LEDs so I could see the signal states.
             </p>
             <p>
                 <a href="./images/IMG_8713.png"><img src="./images/IMG_8713.png" alt="" class="img-fluid mx-auto d-block rounded img-size"></a>
@@ -252,10 +235,6 @@
             </p>
             <pre><code class="language-text rounded">python3 bin/programmer.py --port /dev/cu.usbserial-10 --baudrate 115200 --command test-addr-pins
 python3 bin/programmer.py --port /dev/cu.usbserial-10 --baudrate 115200 --command test-data-pins</code></pre>
-            <p>
-                The address test steps through a list of shift-register outputs, setting one output high at a time and pausing for 500 ms. Its list also includes control and indicator outputs. The
-                data test walks through the eight Arduino pins connected to the data bus, briefly driving each one high.
-            </p>
             <p>
                 This provides a way to check the connections one signal at a time and compare the physical outputs with the mapping in the firmware.
             </p><iframe class="rounded" src="https://www.youtube.com/embed/XFxjSet1QSI" title="SST39SF020A Programmer Test" frameborder="0" allow=
