@@ -63,7 +63,7 @@ The finished boards stack above the Arduino. The intermediate board holds the th
 
 Debugging the I/O connections was one of the difficult parts of this build. To make this easier, I made a dedicated PCB with LEDs so I could see the signal states.
 
-![](./images/IMG_8713.png)
+![](./images/IMG_8713.webp)
 
 The firmware includes diagnostic commands for testing the outputs individually.
 
