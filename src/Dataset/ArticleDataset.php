@@ -9,7 +9,7 @@ use App\Dto\Repost;
 class ArticleDataset
 {
     /**
-     * @return Article[]
+     * @return array<int, Article[]>
      */
     public static function get(): array
     {

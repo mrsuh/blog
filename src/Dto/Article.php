@@ -25,6 +25,8 @@ class Article
     
     public string $doi = '';
 
+    public string $posterFileName = '';
+
     public static function create(
         string $title,
         string $description,

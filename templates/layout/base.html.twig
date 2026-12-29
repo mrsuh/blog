@@ -21,9 +21,9 @@
 {% if description is defined %}
     <meta property="og:description" content="{{ description|raw }}">
 {% endif %}
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:image:alt" content="Anton Sukhachev">
-    
+    {% if poster_url is defined and poster_url %}
+        <meta property="og:image" content="{{ poster_url }}">
+    {% endif %}
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="mrsuh.com">
     <meta name="twitter:url" content="https://mrsuh.com{{ path }}">
@@ -32,7 +32,9 @@
 {% if description is defined %}
     <meta name="twitter:description" content="{{ description|raw }}">
 {% endif %}
-    <meta name="twitter:image:alt" content="Anton Sukhachev">
+    {% if poster_url is defined and poster_url %}
+        <meta name="twitter:image" content="{{ poster_url }}">
+    {% endif %}
     
     <link href="/bootstrap.min.css" rel="stylesheet">
     <link href="/style.css?v={{ asset_version }}" rel="stylesheet">

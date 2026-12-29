@@ -116,6 +116,14 @@ foreach($articles as $year => $list) {
         }
         $articleFileContentForHtml = trim(implode(PHP_EOL, $lines));
 
+        foreach(['webp', 'png', 'jpg', 'jpeg'] as $extension) {
+            $posterFileName = 'poster.' . $extension;
+            if(is_file($directory .  $article->url . 'images/' . $posterFileName)) {
+                $article->posterFileName = $posterFileName;
+                break;
+            }
+        }
+
         $generator->generate(
             $article->url . 'index.html',
             'article/index.html.twig',
@@ -131,6 +139,7 @@ foreach($articles as $year => $list) {
                 'path' => $article->url,
                 'views' => $article->views,
                 'doi' => $article->doi,
+                'poster_url' => $article->posterFileName ? 'https://mrsuh.com' . $article->url . 'images/' . $article->posterFileName : '',
             ]
         );
         
@@ -247,9 +256,9 @@ foreach ($projects as $project) {
     $projectFilePath = $directory . $project->url . 'index.md';
     
     foreach(['webp', 'png', 'jpg', 'jpeg'] as $extension) {
-        $fileName = 'poster.' . $extension;
-        if(is_file($directory .  $project->url . 'images/' . $fileName)) {
-            $project->posterFileName = $fileName;
+        $posterFileName = 'poster.' . $extension;
+        if(is_file($directory .  $project->url . 'images/' . $posterFileName)) {
+            $project->posterFileName = $posterFileName;
             break;
         }
     }
@@ -264,6 +273,7 @@ foreach ($projects as $project) {
             'page_name' => 'project',
             'content' => $parser->text(file_get_contents($projectFilePath)),
             'path' => $project->url,
+            'poster_url' => $project->posterFileName ? 'https://mrsuh.com' . $project->url . 'images/' . $project->posterFileName : '',
         ]
     );
     
